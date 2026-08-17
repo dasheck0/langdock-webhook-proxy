@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@vercel/node": "latest",
-    "typescript": "latest",
+    "typescript": "^5.8.0",
     "vercel": "latest"
   },
   "license": "MIT"
