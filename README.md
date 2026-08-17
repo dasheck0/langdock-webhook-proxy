@@ -1,6 +1,6 @@
 # vercel-generic-rating-proxy
 
-A lightweight Vercel Serverless Function that receives newsletter rating clicks and forwards them as a POST request to a configured Langdock workflow webhook. Each newsletter or Langdock workflow gets its own deployment with its own environment variables.
+A lightweight Vercel Serverless Function that maps incoming GET requests (with query parameters) to Langdock-compatible POST webhook requests. It accepts `rating` and `id` as query parameters, converts them into a JSON POST body, and forwards the request to a configured Langdock workflow webhook. Each use case gets its own deployment with its own environment variables.
 
 ## Table of Contents
 
@@ -17,9 +17,9 @@ A lightweight Vercel Serverless Function that receives newsletter rating clicks 
 
 ## How it works
 
-1. A newsletter subscriber clicks a rating link (e.g. ⭐⭐⭐⭐⭐)
+1. A client sends a GET request with `rating` and `id` as query parameters
 2. The function validates `rating` (integer 1–5) and `id` (required)
-3. It POSTs `{ id, rating }` to `LANGDOCK_WEBHOOK_URL`
+3. It converts the query parameters to a JSON body and POSTs `{ id, rating }` to `LANGDOCK_WEBHOOK_URL`
 4. On success, a thank-you page is shown directly in the browser
 
 ## Tech Stack
