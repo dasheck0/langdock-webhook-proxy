@@ -1,0 +1,16 @@
+{
+  "name": "vercel-generic-rating-proxy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@vercel/node": "latest",
+    "typescript": "latest",
+    "vercel": "latest"
+  },
+  "license": "MIT"
+}
